@@ -274,6 +274,53 @@ html{scroll-padding-top:calc(var(--nav-height) + 18px)}
  .hero-proof{gap:0 12px}.hero-proof strong{flex-basis:100%}
 }
 @media(max-width:365px){.nav a{font-size:12px}.competition-mode.btn{font-size:12px}}
+
+/* Let the portrait share the hero's headline, not live inside a small availability card. */
+.hero .wrap{
+ grid-template-columns:minmax(0,1.13fr) minmax(0,1fr);
+ grid-template-rows:auto auto auto;
+ grid-template-areas:"identity portrait" "details portrait" "availability portrait";
+ align-items:start;align-content:center;gap:16px clamp(24px,5vw,74px);
+ padding-block:clamp(41px,6.4vw,94px);
+}
+.hero-identity{grid-area:identity;min-width:0;align-self:end}
+.hero-identity h1{margin-bottom:13px}
+.hero-identity .role{margin-bottom:0}
+.hero .hero-copy{grid-area:details;min-width:0}
+.hero .portrait-stage{
+ grid-area:portrait;align-self:center;justify-self:end;
+ width:min(100%,530px);position:relative;overflow:hidden;
+ border-radius:15px;border:1px solid var(--selector);background:var(--panel);
+ padding:6px;gap:0;
+}
+.hero .portrait-stage img{
+ display:block;width:100%;height:auto;aspect-ratio:1;
+ object-fit:contain;border-radius:10px 10px 3px 3px;
+ filter:none;box-shadow:none;
+}
+.hero .portrait-stage figcaption{
+ display:block;width:100%;position:static;padding:10px 9px 5px;
+ color:var(--muted);font:650 12px/1.4 var(--sans);
+ letter-spacing:.015em;
+}
+.hero .opportunity{
+ grid-area:availability;max-width:62ch;display:grid;border:0;
+ border-radius:0;border-top:1px solid var(--line);background:none;
+ padding:13px 0 0;margin-top:4px;
+}
+@media(max-width:760px){
+ .hero .wrap{
+  grid-template-columns:minmax(0,1fr);
+  grid-template-areas:"identity" "portrait" "details" "availability";
+  gap:19px;padding-block:26px 36px;
+ }
+ .hero .portrait-stage{
+  width:min(100%,480px);justify-self:start;
+ }
+ .hero-identity h1{margin-bottom:8px;color:var(--ink)}
+ .hero-identity .role{margin-bottom:0}
+ .hero .hero-copy .ctas{margin-top:16px}
+}
 </style></head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
@@ -283,12 +330,10 @@ html{scroll-padding-top:calc(var(--nav-height) + 18px)}
 <button class="tool motion" id="motion" type="button" aria-label="Pause motion" title="Pause motion" hidden><svg class="pause-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14m6-14v14"/></svg><svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 12 7-12 7z"/></svg></button></div>
 </div><div class="meter" aria-hidden="true"></div></header>
 <main id="main" tabindex="-1">
-<header class="hero" id="home"><div class="wrap"><div class="hero-copy">
-<h1><span>Konthee</span><span>Boonmeeprakob</span></h1>
-<p class="role">Applied AI Engineer · Data Scientist</p>
-<div class="hero-summary"><p class="lead hero-statement">I build Thai-language AI that turns conversations, documents and scattered data into tools people can use.</p><p class="hero-detail">My work spans meeting transcription, multimodal extraction from handwritten Thai receipts, and RAG assistants that answer questions from data. I build the pipelines behind them too, from model evaluation to structured data in BigQuery.</p><ul class="hero-focus" aria-label="Areas of expertise"><li>Thai speech & ASR</li><li>Multimodal OCR</li><li>RAG & data pipelines</li></ul></div>
-<div class="ctas"><a class="btn primary" href="#work"><span>Explore applied work</span><svg class="action-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14m-6-6 6 6 6-6"/></svg></a><a class="btn hero-contact" href="#contact"><span>Get in touch</span><svg class="action-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div></div><div class="hero-side"><figure class="portrait-stage"><img src="./profile.png" width="180" height="180" alt="Portrait of Konthee Boonmeeprakob" fetchpriority="high"><figcaption>Bangkok, Thailand</figcaption>
-</figure><div class="opportunity"><strong>Open to AI opportunities</strong><p class="opportunity-roles">Senior Applied AI Engineer · Forward Deployed AI Engineer · AI Solutions Architect</p><p>Open to full-time, part-time and consulting work, with a preference for roles I can do remotely from Thailand.</p></div></div></div></header>
+<header class="hero" id="home"><div class="wrap"><div class="hero-identity"><h1><span>Konthee</span><span>Boonmeeprakob</span></h1>
+<p class="role">Applied AI Engineer · Data Scientist</p></div><figure class="portrait-stage"><img src="./profile.png" width="1024" height="1024" alt="Portrait of Konthee Boonmeeprakob" fetchpriority="high"><figcaption>Bangkok, Thailand</figcaption>
+</figure><div class="hero-copy"><div class="hero-summary"><p class="lead hero-statement">I build Thai-language AI that turns conversations, documents and scattered data into tools people can use.</p><p class="hero-detail">My work spans meeting transcription, multimodal extraction from handwritten Thai receipts, and RAG assistants that answer questions from data. I build the pipelines behind them too, from model evaluation to structured data in BigQuery.</p><ul class="hero-focus" aria-label="Areas of expertise"><li>Thai speech & ASR</li><li>Multimodal OCR</li><li>RAG & data pipelines</li></ul></div>
+<div class="ctas"><a class="btn primary" href="#work"><span>Explore applied work</span><svg class="action-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14m-6-6 6 6 6-6"/></svg></a><a class="btn hero-contact" href="#contact"><span>Get in touch</span><svg class="action-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div></div><div class="opportunity"><strong>Open to AI opportunities</strong><p class="opportunity-roles">Senior Applied AI Engineer · Forward Deployed AI Engineer · AI Solutions Architect</p><p>Open to full-time, part-time and consulting work, with a preference for roles I can do remotely from Thailand.</p></div></div></header>
 <section id="work" tabindex="-1" class="projects"><div class="wrap"><div class="sec-head"><div><h2>Applied work</h2></div><p>Recent public case studies in Thai voice, meeting intelligence and document extraction.</p></div><p class="hero-proof"><strong>Selected builds:</strong> <a href="#case-meecopilot">MeeCopilot</a><span aria-hidden="true"> · </span><a href="#case-far-field">Far-field Thai meeting ASR</a><span aria-hidden="true"> · </span><a href="#case-thai-ocr">Thai handwritten receipt OCR</a><span aria-hidden="true"> · </span><a href="#case-enterprise-ai">Enterprise AI systems →</a></p><div class="cards project-grid"><article class="project" id="case-meecopilot"><div class="art pink"><svg viewBox="0 0 400 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M0 40H400M0 80H400M0 120H400M50 0v170m50-170v170m50-170v170m50-170v170m50-170v170m50-170v170m50-170v170" stroke="#f7ceff" opacity=".1"/><g fill="#ffd0e9" transform="translate(158 90)"><rect class="bounce" x="0" y="-4" width="3" height="8" rx="2" opacity="0.35"/><rect class="bounce" x="8" y="-21" width="3" height="42" rx="2" opacity="0.5599999999999999"/><rect class="bounce" x="16" y="-7" width="3" height="14" rx="2" opacity="0.77"/><rect class="bounce" x="24" y="-44" width="3" height="88" rx="2" opacity="0.35"/><rect class="bounce" x="32" y="-14" width="3" height="28" rx="2" opacity="0.5599999999999999"/><rect class="bounce" x="40" y="-43" width="3" height="86" rx="2" opacity="0.77"/><rect class="bounce" x="48" y="-15" width="3" height="30" rx="2" opacity="0.35"/><rect class="bounce" x="56" y="-20" width="3" height="40" rx="2" opacity="0.5599999999999999"/><rect class="bounce" x="64" y="-4" width="3" height="8" rx="2" opacity="0.77"/><rect class="bounce" x="72" y="-17" width="3" height="34" rx="2" opacity="0.35"/><rect class="bounce" x="80" y="-21" width="3" height="42" rx="2" opacity="0.5599999999999999"/><rect class="bounce" x="88" y="-36" width="3" height="72" rx="2" opacity="0.77"/><rect class="bounce" x="96" y="-33" width="3" height="66" rx="2" opacity="0.35"/><rect class="bounce" x="104" y="-34" width="3" height="68" rx="2" opacity="0.5599999999999999"/><rect class="bounce" x="112" y="-28" width="3" height="56" rx="2" opacity="0.77"/><rect class="bounce" x="120" y="-15" width="3" height="30" rx="2" opacity="0.35"/><rect class="bounce" x="128" y="-5" width="3" height="10" rx="2" opacity="0.5599999999999999"/><rect class="bounce" x="136" y="-12" width="3" height="24" rx="2" opacity="0.77"/><rect class="bounce" x="144" y="-30" width="3" height="60" rx="2" opacity="0.35"/><rect class="bounce" x="152" y="-21" width="3" height="42" rx="2" opacity="0.5599999999999999"/><rect class="bounce" x="160" y="-45" width="3" height="90" rx="2" opacity="0.77"/><rect class="bounce" x="168" y="-17" width="3" height="34" rx="2" opacity="0.35"/><rect class="bounce" x="176" y="-36" width="3" height="72" rx="2" opacity="0.5599999999999999"/><rect class="bounce" x="184" y="-8" width="3" height="16" rx="2" opacity="0.77"/><rect class="bounce" x="192" y="-6" width="3" height="12" rx="2" opacity="0.35"/><rect class="bounce" x="200" y="-5" width="3" height="10" rx="2" opacity="0.5599999999999999"/><rect class="bounce" x="208" y="-33" width="3" height="66" rx="2" opacity="0.77"/><rect class="bounce" x="216" y="-5" width="3" height="10" rx="2" opacity="0.35"/><rect class="bounce" x="224" y="-48" width="3" height="96" rx="2" opacity="0.5599999999999999"/></g></svg><div><small>2026 · MEETING AI</small><strong>Audio → actions</strong></div></div><div class="card-copy"><h3>MeeCopilot</h3>
 <p><b>Challenge:</b> <span>Meeting outcomes get buried in Thai conversations.</span></p><p><b>Approach:</b> <span>Track open questions as the meeting happens. Capture audio from a browser tab or uploaded recording, then link answers, decisions and action items to the supporting transcript.</span></p><p><b>Outcome:</b> <span>Second place at AI for Thai Service Onboarding.</span></p><a class="btn primary demo-cta" href="https://team13.aiforthai.in.th/">Try MeeCopilot ↗</a><a class="textlink" href="https://events.ai.in.th/e/aift_service_onboarding">See the program →</a></div></article>
 <article class="project" id="case-far-field"><div class="art gold"><svg viewBox="0 0 400 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M0 40H400M0 80H400M0 120H400M50 0v170m50-170v170m50-170v170m50-170v170m50-170v170m50-170v170m50-170v170" stroke="#f7ceff" opacity=".1"/><g transform="translate(299 77)" fill="none" stroke="#ffd298"><circle r="61" opacity=".4"/><circle r="51" opacity=".6" stroke-dasharray="2 5"/><circle r="44"/><path d="m0-28 8 18 19 3-14 13 3 20L0 16l-16 10 3-20-14-13 19-3z" fill="#ffd298" fill-opacity=".18"/><path class="dash" d="M-91 0h182M0-73v146" opacity=".55"/></g></svg><div><small>2026 · SPEECH BENCHMARK</small><strong>3 m · 10 m</strong></div></div><div class="card-copy"><h3>Far-field Thai meeting ASR</h3>
